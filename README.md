@@ -21,8 +21,6 @@ people-counting / occupancy sensor over its local REST and MQTT APIs.
 - A running Home Assistant instance (OS, Container, or Supervised recommended).
 - The Home Assistant Marketplace ([HACS](https://hacs.xyz)), available under
   **Settings > Marketplace**.
-- Network access on the Home Assistant host (first setup installs the
-  `falcosense` library from PyPI via pip).
 - A commissioned FalcoSENSE sensor on your network with the MQTT endpoint enabled
   and an API token generated in its dashboard.
 
