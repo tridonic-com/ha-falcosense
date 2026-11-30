@@ -6,7 +6,7 @@ DOMAIN = "falcosense"
 
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.CAMERA, Platform.SENSOR]
 
-MANUFACTURER = "Tridonic"
+MANUFACTURER = "Tridonic GmbH & Co. KG"
 MODEL = "FalcoSENSE"
 
 DEVICE_PORT = 5000
