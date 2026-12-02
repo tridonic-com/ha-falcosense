@@ -43,14 +43,3 @@ add this repository's URL with category **Integration** (or use the button
 below), then install as above:
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=tridonic-com&repository=ha-falcosense&category=integration)
-
-## How this repo is maintained
-
-The integration here is a copy of the core integration, kept in sync with
-[`scripts/sync.py`](scripts/sync.py), which copies
-`homeassistant/components/falcosense/` from a local Home Assistant core checkout
-and applies the changes a HACS custom integration needs: it adds a `version`
-field, points `documentation` and `issue_tracker` at this GitHub repo, drops the
-`Pillow` requirement (Home Assistant ships it), and adds the manifest
-`categories`. The `falcosense` library is pinned from PyPI and copied verbatim.
-Re-run it after any change in core and cut a matching release tag.
