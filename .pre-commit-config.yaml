@@ -3,6 +3,9 @@
 # Mirrors the checks Home Assistant Core runs on this integration today, so they
 # keep running once the integration is maintained independently (no more core
 # checkout + sync). Fast checks run on commit; the test suite runs on push.
+# mypy and pytest skip when their tools are not installed in the active
+# environment, so they never block a commit or push from a bare shell; CI
+# (.github/workflows/quality.yml) enforces them against a full HA install.
 #
 # Setup:
 #   pip install -r requirements-dev.txt
@@ -21,11 +24,12 @@ repos:
     hooks:
       - id: mypy
         name: mypy
-        entry: mypy
-        language: system
+        entry: scripts/run-mypy.sh
+        language: script
         require_serial: true
         types_or: [python, pyi]
         files: ^custom_components/.+\.(py|pyi)$
+        stages: [pre-commit]
       - id: pytest
         name: pytest
         entry: scripts/run-pytest.sh
