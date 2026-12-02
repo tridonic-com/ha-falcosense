@@ -1,0 +1,20 @@
+# Development dependencies for the local quality gate (see .pre-commit-config.yaml).
+# Install into a virtualenv with: pip install -r requirements-dev.txt
+
+# Tooling — keep ruff pinned in sync with the rev in .pre-commit-config.yaml.
+ruff==0.17.5
+mypy
+pre-commit
+# Type-check against the target Home Assistant release. Bump as the target moves.
+homeassistant==2026.11.3
+
+# Runtime requirements (mirrors custom_components/falcosense/manifest.json) so mypy
+# can import the integration.
+falcosense==0.1.0
+
+# Running tests needs pytest-homeassistant-custom-component. Its latest release
+# (0.13.375) targets HA 2026.10.4 and breaks on 2026.11's httpx2 aliasing, while
+# this integration targets HA 2026.11 — so tests can't run until a 2026.11-
+# compatible harness ships. CI runs ruff + mypy until then; the pre-push hook
+# skips pytest when it is not installed. To run tests once the harness is available:
+#   pytest-homeassistant-custom-component  # (a build matching HA 2026.11+)

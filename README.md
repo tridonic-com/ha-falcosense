@@ -16,6 +16,11 @@ people-counting / occupancy sensor over its local REST and MQTT APIs.
 > This is a temporary channel. Once the integration ships in Home Assistant core,
 > install it from there and remove this custom repository.
 
+## Documentation
+
+For the full user guide — supported devices, configuration, entities, automation
+examples, and troubleshooting — see **[docs/falcosense.md](docs/falcosense.md)**.
+
 ## Requirements
 
 - A running Home Assistant instance (OS, Container, or Supervised recommended).
