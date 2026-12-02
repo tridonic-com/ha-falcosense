@@ -1,0 +1,14 @@
+# Development dependencies for the local quality gate (see .pre-commit-config.yaml).
+# Install into a virtualenv with: pip install -r requirements-dev.txt
+
+# Tooling — keep ruff pinned in sync with the rev in .pre-commit-config.yaml.
+ruff==0.17.5
+mypy
+pre-commit
+pytest
+# Pulls in a matching homeassistant and the test fixtures custom integrations use.
+pytest-homeassistant-custom-component
+
+# Runtime requirements (mirrors custom_components/falcosense/manifest.json) so
+# mypy and pytest can import the integration.
+falcosense==0.1.0
