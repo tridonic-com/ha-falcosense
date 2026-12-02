@@ -189,6 +189,12 @@ property-decorators = ["propcache.api.cached_property"]
 [tool.mypy]
 python_version = "3.14"
 platform = "linux"
+# Resolve the integration as custom_components.<domain> (matching how Home
+# Assistant imports it) instead of a top-level package that would shadow the
+# upstream library sharing the integration's name.
+namespace_packages = true
+explicit_package_bases = true
+mypy_path = "."
 show_error_codes = true
 follow_imports = "normal"
 local_partial_types = true
