@@ -6,7 +6,10 @@ ruff==0.17.5
 mypy
 pre-commit
 pytest
-# Pulls in a matching homeassistant and the test fixtures custom integrations use.
+# Target Home Assistant 2026.11+. pytest-homeassistant-custom-component bundles a
+# matching homeassistant and the custom-integration test fixtures; keep its
+# version aligned with the Home Assistant release you support.
+homeassistant>=2026.11
 pytest-homeassistant-custom-component
 
 # Runtime requirements (mirrors custom_components/falcosense/manifest.json) so

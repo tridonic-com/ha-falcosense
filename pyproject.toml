@@ -173,7 +173,8 @@ detect-same-package = false
 "custom_components/*/*/*" = ["TID252"]
 # flake8-pathlib not yet enforced on the synced code
 "custom_components/**" = ["PTH"]
-"tests/**" = ["PTH"]
+# Tests legitimately reach into private members and import their conftest.
+"tests/**" = ["PTH", "SLF001", "TID251", "TID252"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 25

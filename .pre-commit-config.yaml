@@ -14,9 +14,9 @@ repos:
     hooks:
       - id: ruff-check
         args: [--fix]
-        files: ^custom_components/.+\.(py|pyi)$
+        files: ^(custom_components|tests)/.+\.(py|pyi)$
       - id: ruff-format
-        files: ^custom_components/.+\.(py|pyi)$
+        files: ^(custom_components|tests)/.+\.(py|pyi)$
   - repo: local
     hooks:
       - id: mypy

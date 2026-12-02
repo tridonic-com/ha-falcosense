@@ -23,9 +23,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
       - name: Ruff lint
-        run: ruff check custom_components
+        run: ruff check custom_components tests
       - name: Ruff format
-        run: ruff format --check custom_components
+        run: ruff format --check custom_components tests
       - name: mypy
         run: mypy custom_components
       - name: pytest
