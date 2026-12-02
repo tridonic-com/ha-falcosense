@@ -8,13 +8,10 @@
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/tridonic-com/ha-falcosense#readme)
 [![License](https://img.shields.io/github/license/tridonic-com/ha-falcosense)](LICENSE)
 
-Pre-release distribution of the **Tridonic FalcoSENSE** Home Assistant
-integration for early testers, before it is available in Home Assistant core. It
-integrates the [Tridonic FalcoSENSE](https://www.tridonic.com/de/int/product/32878)
+Distribution of the **Tridonic FalcoSENSE** Home Assistant integration through
+the Home Assistant marketplace. It integrates the
+[Tridonic FalcoSENSE](https://www.tridonic.com/de/int/product/32878)
 people-counting / occupancy sensor over its local REST and MQTT APIs.
-
-> This is a temporary channel. Once the integration ships in Home Assistant core,
-> install it from there and remove this custom repository.
 
 ## Documentation
 
