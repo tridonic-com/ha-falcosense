@@ -1,6 +1,6 @@
-<img src="https://raw.githubusercontent.com/tridonic-com/ha-falcosense/main/icon.png" alt="Tridonic FalcoSENSE" width="128" align="right" />
+<img src="https://raw.githubusercontent.com/tridonic-com/ha-falcosense/main/icon.png" alt="Tridonic falcoSENSE" width="128" align="right" />
 
-# Tridonic FalcoSENSE
+# Tridonic falcoSENSE
 
 [![HACS](https://github.com/tridonic-com/ha-falcosense/actions/workflows/hacs.yml/badge.svg)](https://github.com/tridonic-com/ha-falcosense/actions/workflows/hacs.yml)
 [![Hassfest](https://github.com/tridonic-com/ha-falcosense/actions/workflows/hassfest.yml/badge.svg)](https://github.com/tridonic-com/ha-falcosense/actions/workflows/hassfest.yml)
@@ -8,12 +8,12 @@
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/tridonic-com/ha-falcosense#readme)
 [![License](https://img.shields.io/github/license/tridonic-com/ha-falcosense)](LICENSE)
 
-Distribution of the **Tridonic FalcoSENSE** Home Assistant integration through
+Distribution of the **Tridonic falcoSENSE** Home Assistant integration through
 the Home Assistant marketplace. It integrates the
-[Tridonic FalcoSENSE](https://www.tridonic.com/de/int/product/32878)
+[Tridonic falcoSENSE](https://www.tridonic.com/de/int/product/32878)
 people-counting / occupancy sensor over its local REST and MQTT APIs.
 
-FalcoSENSE is a ceiling-mounted sensor that counts people and measures how spaces
+falcoSENSE is a ceiling-mounted sensor that counts people and measures how spaces
 are used. Depending on how it is commissioned, it reports people crossing
 counting lines, the number of people present in areas, how long areas are
 occupied, and queue occupancy and waiting times. The integration reads this data
@@ -30,7 +30,7 @@ Typical use cases include:
 
 The following devices are supported:
 
-- Tridonic FalcoSENSE (firmware 2.0.x)
+- Tridonic falcoSENSE (firmware 2.0.x)
 
 The integration automatically detects the counting lines, areas, and queues that
 are commissioned on the sensor and creates entities for each of them.
@@ -40,7 +40,7 @@ are commissioned on the sensor and creates entities for each of them.
 - A running Home Assistant instance (OS, Container, or Supervised recommended).
 - The Home Assistant Marketplace ([HACS](https://hacs.xyz)), available under
   **Settings > Marketplace**.
-- A commissioned FalcoSENSE sensor on your network with the MQTT endpoint enabled
+- A commissioned falcoSENSE sensor on your network with the MQTT endpoint enabled
   and an API token generated in its dashboard (see [Prerequisites](#prerequisites)).
 
 ## Prerequisites
@@ -48,7 +48,7 @@ are commissioned on the sensor and creates entities for each of them.
 The sensor is configured through its own local web dashboard. Before adding it to
 Home Assistant:
 
-1. Make sure the sensor is set up, connected to your network, and commissioned with at least one line, area, or queue. Refer to the FalcoSENSE user manual for the commissioning steps.
+1. Make sure the sensor is set up, connected to your network, and commissioned with at least one line, area, or queue. Refer to the falcoSENSE user manual for the commissioning steps.
 2. Note the sensor's IP address or hostname.
 3. Sign in to the sensor's dashboard as an administrator.
 4. Enable the MQTT endpoint. The MQTT interface is disabled by default.
@@ -59,10 +59,10 @@ Home Assistant:
 This integration is available in the Home Assistant Marketplace
 (**Settings > Marketplace**).
 
-1. In **Settings > Marketplace**, search for **Tridonic FalcoSENSE**, install
+1. In **Settings > Marketplace**, search for **Tridonic falcoSENSE**, install
    it, then **restart Home Assistant**.
 2. Go to **Settings → Devices & Services → Add integration**, search for
-   **FalcoSENSE** (under the Tridonic brand), and enter the sensor's host and
+   **falcoSENSE** (under the Tridonic brand), and enter the sensor's host and
    API token.
 
 If it does not appear yet, add it as a custom repository as a fallback — in
@@ -75,12 +75,12 @@ below), then install as above:
 ## Configuration
 
 To add this integration, go to **Settings > Devices & Services**, select **Add
-Integration**, and choose **FalcoSENSE** (under the Tridonic brand).
+Integration**, and choose **falcoSENSE** (under the Tridonic brand).
 
 Configuration fields:
 
-- **Host** — The IP address or hostname of your FalcoSENSE sensor. For example, `192.168.1.20`.
-- **API token** — The API token generated in the FalcoSENSE dashboard.
+- **Host** — The IP address or hostname of your falcoSENSE sensor. For example, `192.168.1.20`.
+- **API token** — The API token generated in the falcoSENSE dashboard.
 
 The sensor uses a self-signed certificate for its local API. Home Assistant connects over an encrypted connection without verifying the certificate.
 
@@ -144,7 +144,7 @@ The integration creates a device for the sensor and a sub-device for each commis
 
 The counters reported since the daily reset are reset once every 24 hours, at the reset time configured on the sensor.
 
-## Tridonic FalcoSENSE automation examples
+## Tridonic falcoSENSE automation examples
 
 ### Automation: Notify when an area becomes crowded
 
@@ -206,7 +206,7 @@ The integration receives pushed updates from the sensor over MQTT, so entity sta
 
 ## Known limitations
 
-- The integration reports the data exposed by the sensor. It does not configure the sensor. Commissioning of lines, areas, and queues, as well as alert thresholds and the daily reset time, is done in the FalcoSENSE dashboard.
+- The integration reports the data exposed by the sensor. It does not configure the sensor. Commissioning of lines, areas, and queues, as well as alert thresholds and the daily reset time, is done in the falcoSENSE dashboard.
 - Lines, areas, and queues are detected when the integration is set up. After you change the commissioning on the sensor, reload the integration to pick up the changes.
 
 ## Troubleshooting

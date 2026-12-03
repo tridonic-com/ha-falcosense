@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this repo is
 
-The standalone **FalcoSense** custom integration (Tridonic FalcoSense presence
+The standalone **falcoSENSE** custom integration (Tridonic falcoSENSE presence
 sensors), distributed through HACS / the Home Assistant marketplace. The
 integration code lives in `custom_components/falcosense/` and imports the
 upstream `falcosense` library.
