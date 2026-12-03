@@ -26,6 +26,22 @@ upstream `falcosense` library.
 The ruff ruleset and mypy strict settings in `pyproject.toml` mirror Home
 Assistant Core. ruff + mypy run on commit; pytest runs on push.
 
+## Running a live instance
+
+Develop against an **unmodified** Home Assistant Core checkout — core is only a
+runtime, the integration never lives under `homeassistant/components/`. Load it
+the way a HACS user does, from `<config>/custom_components/`:
+
+- `scripts/link-into-core.sh [CORE_CHECKOUT]` symlinks
+  `custom_components/falcosense` into the core checkout's
+  `config/custom_components/` (defaults to `../core` or `$HA_CORE`). Edits here
+  are picked up on the next core restart; you always edit and commit in this repo.
+- Install the manifest `requirements` once into the core venv
+  (`pip install falcosense==…`), then run `hass -c config --debug` from the core
+  checkout.
+- The "custom integration" warning HA logs for `falcosense` is expected — it
+  confirms you are exercising the HACS path, not a core-embedded copy.
+
 ## Testing
 
 - Tests live in `tests/` and use `pytest-homeassistant-custom-component` for the
