@@ -2,7 +2,7 @@
 # Install into a virtualenv with: pip install -r requirements-dev.txt
 
 # Tooling — keep ruff pinned in sync with the rev in .pre-commit-config.yaml.
-ruff==0.17.5
+ruff==0.17.6
 mypy
 pre-commit
 # Type-check against the target Home Assistant release. Bump as the target moves.
