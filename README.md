@@ -227,3 +227,8 @@ When trying to set up the integration, the form shows that the sensor cannot be 
 
 This integration follows standard integration removal. No extra steps are
 required: delete it from **Settings > Devices & Services**.
+
+## Libraries
+
+This integration talks to the sensor through the
+[`falcosense`](https://github.com/tridonic-com/falcosense) library.
