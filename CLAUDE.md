@@ -9,6 +9,12 @@ sensors), distributed through HACS / the Home Assistant marketplace. The
 integration code lives in `custom_components/falcosense/` and imports the
 upstream `falcosense` library.
 
+## Git workflow
+
+- Work on a feature branch created from `main`; never commit directly to `main`.
+- Pull the latest `main` from the `github` remote before creating the branch.
+- Name the branch after the change it makes (short, descriptive, feature-matching).
+
 ## Development commands
 
 - Set up a virtualenv and install dev dependencies: `pip install -r requirements-dev.txt`.
