@@ -1,4 +1,7 @@
-<img src="https://raw.githubusercontent.com/tridonic-com/ha-falcosense/main/icon.png" alt="Tridonic falcoSENSE" width="128" align="right" />
+<div align="center">
+<a href="https://www.tridonic.com/de/int/product/32878"><img alt="Tridonic falcoSENSE Logo" src="https://raw.githubusercontent.com/tridonic-com/ha-falcosense/main/icon.png" width=128></a>
+</div>
+</center>
 
 # Tridonic falcoSENSE
 
