@@ -93,6 +93,80 @@ The integration provides the following options, which you can change from the in
 
 - **Overlay areas and lines on the camera** — When enabled, the commissioned areas and counting lines are drawn on top of the debug camera image. Enabled by default.
 
+## Step-by-step setup
+
+This walkthrough installs the integration, connects the sensor, and verifies the
+live entities. The screenshots were taken with Home Assistant 2026.11.3 and
+Tridonic falcoSENSE 0.1.7.
+
+### 1. Install from the Marketplace
+
+Go to **Settings > Marketplace**, search for **falco**, open **Tridonic
+falcoSENSE**, and select **Install**. Restart Home Assistant when prompted.
+
+![The Tridonic falcoSENSE integration in the Home Assistant Marketplace](docs/images/falcosense-install-marketplace.png)
+
+### 2. Create an API token
+
+In the falcoSENSE dashboard, open **Configuration / Settings** and create an API
+access token under **Access Tokens** by selecting **New Token**. Copy the token
+and keep it private — the same token is used for both the REST and MQTT
+interfaces.
+
+![Creating a new access token in the falcoSENSE dashboard](docs/images/falcosense-create-token.png)
+
+### 3. Add the integration
+
+Go to **Settings > Devices & services > Add integration** and choose
+**falcoSENSE**.
+
+### 4. Enter the connection data
+
+Enter the falcoSENSE host or IP address and the access token you generated, then
+select **Submit**. For example, `172.23.40.65`.
+
+![Entering the falcoSENSE host and access token](docs/images/falcosense-connection.png)
+
+### 5. Name and assign
+
+Home Assistant creates the sensor, line, and area devices automatically. You can
+rename the devices and assign them to areas, or select **Skip** to continue
+without extra details. Select **Finish** when you are done.
+
+![Naming the falcoSENSE devices and assigning them to areas](docs/images/falcosense-name-assign.png)
+
+### 6. Verify the result
+
+Open **Settings > Devices & services > falcoSENSE** and confirm that the sensor,
+line, and area devices and their entities are available.
+
+![The falcoSENSE devices and their entities in Home Assistant](docs/images/falcosense-devices.png)
+
+Each area device exposes live occupancy and dwell-time data. For example, an area
+shows the current number of people present and the accumulated occupied time.
+
+![An area device showing live occupancy and minutes-occupied entities](docs/images/falcosense-area-tile.png)
+
+### 7. Create a dashboard
+
+Go to **Settings > Dashboards > Add dashboard** and add cards for the entities
+you want to watch. Tile cards work well for live values, and a History Graph card
+shows occupancy trends over time.
+
+![Adding falcoSENSE entities to a dashboard](docs/images/falcosense-add-dashboard.png)
+
+Recommended entities for a dashboard:
+
+| Entity | Purpose |
+| --- | --- |
+| **Occupancy** | Current number of people in the area |
+| **People per minute** | Current movement rate |
+| **Mean dwell time** | Average time people remain in the area |
+| **Minutes occupied** | Accumulated occupied time |
+| **Debug camera** | Optional live view, once the debug camera is enabled |
+
+![A falcoSENSE dashboard with live values and occupancy trends](docs/images/falcosense-dashboard.png)
+
 ## Supported functionality
 
 The integration creates a device for the sensor and a sub-device for each commissioned line, area, and queue. The following entities are provided, depending on what is commissioned.
