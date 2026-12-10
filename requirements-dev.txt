@@ -6,7 +6,7 @@ ruff==0.17.6
 mypy
 pre-commit
 # Type-check against the target Home Assistant release. Bump as the target moves.
-homeassistant==2026.11.3
+homeassistant==2026.12.0
 
 # Runtime requirements (mirrors custom_components/falcosense/manifest.json) so mypy
 # can import the integration.
